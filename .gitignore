@@ -1,0 +1,11 @@
+# macOS / editor noise
+.DS_Store
+.tmp*
+
+# original and older/duplicate renders that the page does not use
+demo/demo.mov
+demo/demo2.mp4
+demo/squat.mp4
+demo/single_stand.mp4
+demo/*-blurred.mp4
+sim/dance1_subject1.mp4
