@@ -2,10 +2,11 @@
 .DS_Store
 .tmp*
 
-# original and older/duplicate renders that the page does not use
-demo/demo.mov
-demo/demo2.mp4
-demo/squat.mp4
-demo/single_stand.mp4
-demo/*-blurred.mp4
+# demo/: publish ONLY the crowd-blurred (blur2) clips.
+# Everything else in demo/ is ignored, including the four unblurred originals
+# (demo.mov, demo2.mp4, squat.mp4, single_stand.mp4) and the older *-blurred.mp4 renders.
+demo/*
+!demo/*-blurred2.mp4
+
+# unused original clips elsewhere
 sim/dance1_subject1.mp4
