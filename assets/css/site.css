@@ -123,11 +123,9 @@ svg{display:block}
 .sim-sub{margin:12px 0 0;font:400 17px/1.47 var(--text);color:var(--ink2);text-wrap:pretty}
 
 /* showreel at the top of the section */
-.showreel{margin:36px 0 0;background:var(--page);border-radius:28px;padding:var(--sp) var(--sp) calc(var(--sp) - 6px)}
+.showreel{margin:36px 0 0;background:var(--page);border-radius:28px;padding:var(--sp)}
 .showreel .player{aspect-ratio:16/9;border-radius:18px}
 .showreel .player-video{object-position:50% 50%}
-.showreel .cap{padding:14px 8px 6px}
-.showreel .cap-title{font-size:22px}
 
 /* parts: Normal / Face to face / Multi-view / Comparison */
 .sim-part{margin-top:52px;padding-top:32px;border-top:1px solid var(--hair)}
@@ -182,8 +180,6 @@ svg{display:block}
   .sim-sub{font-size:21px;line-height:1.381;letter-spacing:.004em}
   .showreel{margin-top:48px;border-radius:32px}
   .showreel .player{border-radius:22px}
-  .showreel .cap{padding:18px 10px 8px}
-  .showreel .cap-title{font-size:28px}
   .sim-part{margin-top:72px;padding-top:44px}
   .part-title{font-size:34px}
   .row-ctl{gap:12px}
@@ -210,7 +206,7 @@ svg{display:block}
 @media (min-width:1069px){
   .sim-part{margin-top:84px;padding-top:48px}
   .part-title{font-size:38px}
-  .showreel .cap-title,.cmp-item .cap-title{font-size:28px}
+  .cmp-item .cap-title{font-size:28px}
 }
 @media (max-width:359px){
   .cmp-col{font-size:10px;letter-spacing:.04em}
