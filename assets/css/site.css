@@ -144,13 +144,11 @@ svg{display:block}
 .arrow svg{width:14px;height:14px}
 
 /* sideways-scrolling rows (Normal / Face to face / Multi-view) */
-.track{--pad-x:max(var(--gut), calc((100vw - var(--wide)) / 2));--card-w:min(600px, 82vw);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad-x);padding-inline:var(--pad-x);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:20px calc(50% - 50vw) 0;padding-block:2px 6px;border-radius:28px}
+/* the active card sits in the middle of the viewport, with its neighbours peeking on both sides */
+.track{--card-w:min(600px, 78vw);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding-inline:calc((100vw - var(--card-w)) / 2);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:20px calc(50% - 50vw) 0;padding-block:2px 6px;border-radius:28px}
 .track::-webkit-scrollbar{display:none}
-.track>*{scroll-snap-align:start;flex:none}
-/* trailing spacer so the last card can still align with the content's left edge */
-.track::after{content:"";flex:0 0 auto;width:max(1px, calc(100vw - 2 * var(--pad-x) - var(--card-w) - 1px))}
+.track>*{scroll-snap-align:center;flex:none}
 .track.is-single{justify-content:center;gap:0;padding-inline:var(--gut);overflow-x:hidden;scroll-snap-type:none}
-.track.is-single::after{display:none}
 .track:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .rcard{width:var(--card-w);background:var(--page);border-radius:28px;padding:var(--sp) var(--sp) calc(var(--sp) - 6px)}
 .rcard-fig{margin:0}

@@ -181,13 +181,13 @@
         return b;
       });
 
-      function padLeft() {
-        return parseFloat(getComputedStyle(track).paddingLeft) || 0;
-      }
+      /* scroll position that puts slide i in the exact centre of the track */
       function targetLeft(i) {
         var tr = track.getBoundingClientRect();
         var sr = slides[i].getBoundingClientRect();
-        return Math.max(0, track.scrollLeft + (sr.left - tr.left) - padLeft());
+        var delta = (sr.left + sr.width / 2) - (tr.left + tr.width / 2);
+        var max = Math.max(0, track.scrollWidth - track.clientWidth);
+        return Math.max(0, Math.min(max, track.scrollLeft + delta));
       }
       function setActive(i) {
         index = i;
