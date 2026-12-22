@@ -35,6 +35,7 @@ svg{display:block}
 .wrap-copy{width:min(var(--copy), calc(100% - 2 * var(--gut)));margin-inline:auto}
 .sec{padding-block:var(--sec)}
 .band{background:var(--band)}
+.clip{overflow-x:clip}
 
 /* ---------- type ---------- */
 .eyebrow{font:600 17px/1.24 var(--display);letter-spacing:-.01em;margin:0 0 10px}
@@ -65,8 +66,14 @@ svg{display:block}
 .hero{padding-top:140px;padding-bottom:64px;text-align:center}
 .hero-title{font:600 40px/1.08 var(--display);letter-spacing:-.018em;margin:0 auto;max-width:1120px;text-wrap:balance}
 .hero-title .brand{color:var(--blue)}
+.hero-people{margin-top:24px}
+.hero-authors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:0 auto;max-width:760px;font:500 16px/1.4 var(--text);letter-spacing:-.005em;color:var(--ink)}
+.hero-authors span{white-space:nowrap}
+.hero-authors sup{font-size:.62em;line-height:0;vertical-align:.68em;margin-left:1px;color:var(--blue);font-weight:600}
+.hero-affil{margin:7px 0 0;font:400 14px/1.45 var(--text);color:var(--ink2);text-wrap:balance}
+.hero-notes{margin:3px 0 0;font:400 13px/1.45 var(--text);color:var(--ink2)}
 .br-wide{display:none}
-.abstract-wrap{margin-top:36px}
+.abstract-wrap{margin-top:32px}
 .abstract{background:var(--band);border-radius:26px;padding:28px 24px 30px;text-align:left}
 .abstract .eyebrow{display:block;font-size:17px;color:var(--ink);margin-bottom:8px}
 .abstract-text{margin:0;min-height:4.8em;font:400 17px/1.55 var(--text);letter-spacing:-.005em;color:#3a3a3c;text-wrap:pretty}
@@ -75,7 +82,11 @@ svg{display:block}
 }
 @media (min-width:735px){
   .hero{padding-top:164px;padding-bottom:96px}
-  .abstract-wrap{margin-top:48px}
+  .hero-people{margin-top:30px}
+  .hero-authors{font-size:19px;gap:6px 26px}
+  .hero-affil{font-size:16px;margin-top:9px}
+  .hero-notes{font-size:14px}
+  .abstract-wrap{margin-top:40px}
   .abstract{border-radius:32px;padding:36px 44px 40px}
   .abstract .eyebrow{font-size:19px;margin-bottom:10px}
   .abstract-text{font-size:19px;line-height:1.52;min-height:4.56em}
@@ -88,7 +99,11 @@ svg{display:block}
 }
 @media (min-width:1069px){
   .hero{padding-top:180px;padding-bottom:112px}
-  .abstract-wrap{margin-top:56px}
+  .hero-people{margin-top:34px}
+  .hero-authors{font-size:21px;gap:8px 30px}
+  .hero-affil{font-size:17px;margin-top:10px}
+  .hero-notes{font-size:15px}
+  .abstract-wrap{margin-top:44px}
   .abstract{padding:40px 48px 44px}
   .abstract-text{font-size:20px;min-height:4.5em}
 }
@@ -100,21 +115,105 @@ svg{display:block}
   .head-lede{font-size:21px;line-height:1.381;letter-spacing:.004em}
 }
 
-/* ---------- MuJoCo Simulation: wide 8:3 clips stacked top to bottom ---------- */
+/* ---------- MuJoCo Simulation: showreel + four parts ---------- */
+#simulation{--sp:12px}
+@media (min-width:735px){#simulation{--sp:18px}}
+@media (min-width:1069px){#simulation{--sp:20px}}
 .sim-head{text-align:left}
 .sim-sub{margin:12px 0 0;font:400 17px/1.47 var(--text);color:var(--ink2);text-wrap:pretty}
-.sim-list{display:flex;flex-direction:column;gap:20px;margin-top:36px}
-.sim-item{margin:0;background:var(--page);border-radius:28px;padding:12px 12px 14px;min-width:0}
-.sim-item .player{aspect-ratio:8/3;border-radius:18px}
-.sim-item .player-video{object-position:50% 50%}
+
+/* showreel at the top of the section */
+.showreel{margin:36px 0 0;background:var(--page);border-radius:28px;padding:var(--sp) var(--sp) calc(var(--sp) - 6px)}
+.showreel .player{aspect-ratio:16/9;border-radius:18px}
+.showreel .player-video{object-position:50% 50%}
+.showreel .cap{padding:14px 8px 6px}
+.showreel .cap-title{font-size:22px}
+
+/* parts: Normal / Face to face / Multi-view / Comparison */
+.sim-part{margin-top:52px;padding-top:32px;border-top:1px solid var(--hair)}
+.part-head{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.part-title{margin:0;font:600 24px/1.1 var(--display);letter-spacing:-.012em}
+.row-ctl{display:flex;align-items:center;gap:10px;margin-left:auto}
+.pager{display:flex;align-items:center;height:36px;padding:0 4px;border-radius:18px;background:var(--fill)}
+.dot{position:relative;width:18px;height:36px;border:0;background:none;padding:0;display:grid;place-items:center;transition:width .5s var(--ease)}
+.dot i{display:block;width:7px;height:7px;border-radius:4px;background:var(--ink2);transition:width .5s var(--ease), background-color .3s var(--ease)}
+.dot.on{width:40px}
+.dot.on i{width:28px;background:var(--ink)}
+.arrows{display:flex;gap:8px}
+.arrow{width:36px;height:36px;border-radius:50%;border:0;background:var(--fill);display:grid;place-items:center;color:var(--ink);transition:opacity .2s var(--ease), background-color .2s var(--ease)}
+.arrow:hover{background:var(--hair)}
+.arrow:disabled{opacity:.38;cursor:default;background:var(--fill)}
+.arrow svg{width:14px;height:14px}
+
+/* sideways-scrolling rows (Normal / Face to face / Multi-view) */
+.track{--pad-x:max(var(--gut), calc((100vw - var(--wide)) / 2));--card-w:min(600px, 82vw);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad-x);padding-inline:var(--pad-x);overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:20px calc(50% - 50vw) 0;padding-block:2px 6px;border-radius:28px}
+.track::-webkit-scrollbar{display:none}
+.track>*{scroll-snap-align:start;flex:none}
+/* trailing spacer so the last card can still align with the content's left edge */
+.track::after{content:"";flex:0 0 auto;width:max(1px, calc(100vw - 2 * var(--pad-x) - var(--card-w) - 1px))}
+.track.is-single{justify-content:center;gap:0;padding-inline:var(--gut);overflow-x:hidden;scroll-snap-type:none}
+.track.is-single::after{display:none}
+.track:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.rcard{width:var(--card-w);background:var(--page);border-radius:28px;padding:var(--sp) var(--sp) calc(var(--sp) - 6px)}
+.rcard-fig{margin:0}
+.rcard .player{aspect-ratio:16/9;border-radius:16px}
+.rcard .player-video{object-position:50% 50%}
+.rcard .cap{padding:14px 8px 6px}
+.rcard .cap-title{font-size:22px}
+
+/* comparison: three-column header aligned with the figures in the videos' first frame */
+.cmp-legend{position:relative;height:46px;margin:22px var(--sp) 12px;border-radius:14px;background:var(--page);box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+.cmp-legend::before,.cmp-legend::after{content:"";position:absolute;top:13px;bottom:13px;width:1px;background:var(--hair)}
+/* dividers sit halfway between the figure centres (GT 20.7% / SONIC 52.0% / Our Policy 83.3%) */
+.cmp-legend::before{left:36.3%}
+.cmp-legend::after{left:67.6%}
+.cmp-col{position:absolute;top:0;bottom:0;transform:translateX(-50%);display:inline-flex;align-items:center;font:600 11px/1 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.cmp-col.gt{left:20.7%}
+.cmp-col.sonic{left:52%}
+.cmp-col.ours{left:83.3%;color:var(--blue)}
+.cmp-list{display:flex;flex-direction:column;gap:20px}
+.cmp-item{margin:0;background:var(--page);border-radius:28px;padding:var(--sp) var(--sp) calc(var(--sp) - 6px);min-width:0}
+.cmp-item .player{aspect-ratio:16/9;border-radius:18px}
+.cmp-item .player-video{object-position:50% 50%}
+.cmp-item .cap{padding:14px 8px 6px}
+.cmp-item .cap-title{font-size:22px}
+
 @media (min-width:735px){
   .sim-sub{font-size:21px;line-height:1.381;letter-spacing:.004em}
-  .sim-list{gap:28px;margin-top:48px}
-  .sim-item{padding:18px 18px 18px;border-radius:32px}
-  .sim-item .player{border-radius:22px}
+  .showreel{margin-top:48px;border-radius:32px}
+  .showreel .player{border-radius:22px}
+  .showreel .cap{padding:18px 10px 8px}
+  .showreel .cap-title{font-size:28px}
+  .sim-part{margin-top:72px;padding-top:44px}
+  .part-title{font-size:34px}
+  .row-ctl{gap:12px}
+  .pager{height:40px;padding:0 6px;border-radius:20px}
+  .dot{width:22px;height:40px}
+  .dot.on{width:48px}
+  .dot.on i{width:34px}
+  .arrows{gap:10px}
+  .arrow{width:40px;height:40px}
+  .arrow svg{width:15px;height:15px}
+  .track{gap:24px;margin-top:24px}
+  .rcard{border-radius:32px}
+  .rcard .player{border-radius:20px}
+  .rcard .cap{padding:16px 10px 8px}
+  .rcard .cap-title{font-size:26px}
+  .cmp-legend{height:54px;margin-top:30px;margin-bottom:14px;border-radius:16px}
+  .cmp-col{font-size:13px;letter-spacing:.08em}
+  .cmp-list{gap:24px}
+  .cmp-item{border-radius:32px}
+  .cmp-item .player{border-radius:22px}
+  .cmp-item .cap{padding:18px 10px 8px}
+  .cmp-item .cap-title{font-size:26px}
 }
 @media (min-width:1069px){
-  .sim-item{padding:20px 20px 20px}
+  .sim-part{margin-top:84px;padding-top:48px}
+  .part-title{font-size:38px}
+  .showreel .cap-title,.cmp-item .cap-title{font-size:28px}
+}
+@media (max-width:359px){
+  .cmp-col{font-size:10px;letter-spacing:.04em}
 }
 
 /* captions under a video */
@@ -123,21 +222,12 @@ svg{display:block}
 .cap-sub{display:inline-flex;align-items:center;gap:10px;font:400 15px/1.3 var(--text);color:var(--ink2)}
 .cap-sub::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--hair)}
 .cap-meta{margin-left:auto;font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.sim-item .cap-title{font-size:22px}
-.sim-item .cap-sub{font-size:15px}
-@media (min-width:735px){
-  .sim-item .cap{padding:18px 10px 6px}
-  .sim-item .cap-title{font-size:26px}
-  .sim-item .cap-sub{font-size:16px}
-}
-@media (min-width:1069px){
-  .sim-item .cap-title{font-size:28px}
-  .sim-item .cap-sub{font-size:17px}
-}
 
 /* ---------- video player ---------- */
 .player{--p:0;position:relative;display:block;aspect-ratio:5/3;border-radius:20px;overflow:hidden;background:#2a4a6d;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .player-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;background:#2a4a6d}
+/* hairline ring so white-background clips read as a distinct rounded frame inside their white card */
+.player::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);pointer-events:none}
 /* clips that keep their own aspect ratio sit on a softly blurred fill of their own poster */
 .player-bg{position:absolute;left:-10%;top:-10%;display:block;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(28px) saturate(1.15) brightness(.8);pointer-events:none;-webkit-user-select:none;user-select:none}
 .player--contain .player-video{object-fit:contain;object-position:50% 50%;background:transparent}
@@ -226,5 +316,5 @@ svg{display:block}
 .js .rv.d3{transition-delay:.21s}
 @media (prefers-reduced-motion:reduce){
   .js .rv{opacity:1;transform:none;transition:none}
-  .hit-btn,.player-bar{transition:none}
+  .hit-btn,.player-bar,.dot,.dot i{transition:none}
 }
