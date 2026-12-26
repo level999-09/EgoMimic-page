@@ -3,5 +3,33 @@
 __pycache__/
 # Keep editing projects and raw camera takes out of the site.
 /promo-v*/
-/*.mp4
-/*.mov
+/demo/
+/camera/
+/exports/
+/raw/
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM]4[vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+
+# Simulation exports and the two reviewed project videos.
+!/collection_v2/*/*.mp4
+!/assets/media/showreel.mp4
+!/assets/media/overview.mp4
+
+# Keep additional demo takes, posters and review sheets local by default.
+/assets/media/demo/*
+!/assets/media/demo/bowing.jpg
+!/assets/media/demo/bowing.mp4
+!/assets/media/demo/jump.jpg
+!/assets/media/demo/jump.mp4
+!/assets/media/demo/kneeling.jpg
+!/assets/media/demo/kneeling.mp4
+!/assets/media/demo/squat.jpg
+!/assets/media/demo/squat.mp4
+!/assets/media/demo/torso-rotation.jpg
+!/assets/media/demo/torso-rotation.mp4
+!/assets/media/demo/walking.jpg
+!/assets/media/demo/walking.mp4
