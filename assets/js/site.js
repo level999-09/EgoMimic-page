@@ -240,6 +240,13 @@
   }
 
   function boot() {
+    // Show a still only if autoplay fails, so it never flashes before the white fade.
+    var reel = document.querySelector(".showreel");
+    if (reel && reel.paused) {
+      reel.play().catch(function (error) {
+        if (error.name !== "AbortError") reel.poster = reel.dataset.poster;
+      });
+    }
     initReveal();
     initPlayers();
     initCarousels();

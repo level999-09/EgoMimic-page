@@ -109,9 +109,8 @@ svg{display:block}
 
 /* ---------- project videos ---------- */
 .showreel,.overview-video{display:block;width:100%;aspect-ratio:16/9}
-.showreel{max-width:var(--copy);margin:24px auto 0;pointer-events:none}
+.showreel{background:white;max-width:var(--copy);margin:24px auto 0;pointer-events:none}
 .overview-video{margin-top:32px;border-radius:clamp(14px,2vw,28px);background:white}
-.head-lede{margin:16px 0 0;font:400 clamp(17px,1.5vw,21px)/1.5 var(--text);color:var(--ink2);max-width:72ch;text-wrap:pretty}
 
 /* MuJoCo simulation */
 #overview{padding-bottom:0}
