@@ -1,12 +1,7 @@
-# macOS / editor noise
 .DS_Store
 .tmp*
-
-# demo/: publish ONLY the crowd-blurred (blur2) clips.
-# Everything else in demo/ is ignored, including the four unblurred originals
-# (demo.mov, demo2.mp4, squat.mp4, single_stand.mp4) and the older *-blurred.mp4 renders.
-demo/*
-!demo/*-blurred2.mp4
-
-# unused original clips elsewhere
-sim/dance1_subject1.mp4
+__pycache__/
+# Keep editing projects and raw camera takes out of the site.
+/promo-v*/
+/*.mp4
+/*.mov

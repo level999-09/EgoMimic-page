@@ -5,7 +5,7 @@ Unlike `python3 -m http.server`, this supports HTTP Range requests, so the
 large demo videos can start quickly and the seek bar works in every clip.
 
 Usage:
-    python3 serve.py            # http://localhost:8000/egoMimic.html
+    python3 serve.py            # http://localhost:8000/index.html
     python3 serve.py 8080       # pick another port
 """
 import os
@@ -94,7 +94,7 @@ def main():
     ThreadingHTTPServer.allow_reuse_address = True
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print("Serving %s" % ROOT)
-        print("Open http://localhost:%d/egoMimic.html  (Ctrl+C to stop)" % port)
+        print("Open http://localhost:%d/index.html  (Ctrl+C to stop)" % port)
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

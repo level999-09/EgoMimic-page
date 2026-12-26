@@ -1,4 +1,4 @@
-/* EgoMimic project page — scroll reveal, video players and sideways clip rows. No dependencies. */
+/* EgoMimic project page — scroll reveal, video players. No dependencies. */
 (function () {
   "use strict";
 
@@ -34,17 +34,25 @@
   function initPlayers() {
     var roots = Array.prototype.slice.call(document.querySelectorAll("[data-player]"));
     if (!roots.length) return;
-    var allVideos = roots.map(function (r) { return r.querySelector("video"); }).filter(Boolean);
+    var allVideos = document.querySelectorAll(".player-video, .overview-video");
+    allVideos.forEach(function (video) {
+      video.addEventListener("play", function () {
+        allVideos.forEach(function (v) { if (v !== video && !v.paused) v.pause(); });
+      });
+    });
+    var controls = document.getElementById("player-controls");
 
     roots.forEach(function (root) {
       var video = root.querySelector("video");
       if (!video) return;
+      root.appendChild(controls.content.cloneNode(true));
+      video.controls = false;
       var hit = root.querySelector(".player-hit");
       var btn = root.querySelector(".pbtn");
       var seek = root.querySelector(".pseek");
       var time = root.querySelector(".ptime");
       var title = root.getAttribute("data-title") || "video";
-      var duration = parseFloat(root.getAttribute("data-duration")) || 131.34;
+      var duration = parseFloat(root.getAttribute("data-duration")) || 0;
       var scrubbing = false;
 
       function label(state) {
@@ -97,8 +105,6 @@
       if (btn) btn.addEventListener("click", toggle);
 
       video.addEventListener("play", function () {
-        /* only one clip plays at a time */
-        allVideos.forEach(function (v) { if (v !== video && !v.paused) v.pause(); });
         state("playing");
       });
       video.addEventListener("pause", function () {

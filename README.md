@@ -1,25 +1,16 @@
 # EgoMimic: Human Motion Tracking with Ego View
 
-Project page for **EgoMimic** — first-person humanoid motion tracking with an ego-view camera and a SuperMimic-trained policy.
+[Project page](https://level999-09.github.io/EgoMimic-page/)
 
-**Live page:** https://level999-09.github.io/EgoMimic-page/
+Run `python3 serve.py` and visit http://localhost:8000/ to preview the page with HTTP Range support.
 
-## Structure
+## Files
 
-| Path | What it is |
-|---|---|
-| `index.html` | The whole project page (hero + abstract, MuJoCo Simulation clips, Demo grid) |
-| `assets/` | Stylesheet, player/reveal script, poster frames |
-| `sim/` | Wide 8:3 MuJoCo comparison clips (human reference · SONIC · EgoMimic) |
-| `demo/` | Four real-robot demo clips (`*-blurred2.mp4`, faces covered) |
-| `serve.py` | Optional local preview server with HTTP Range support |
+- `index.html` contains the authors, abstract, project video, demo cards and shared playback controls.
+- `assets/css/site.css` and `assets/js/site.js` provide layout, scroll effects and player behavior.
+- `assets/media/showreel.mp4` loops silently above the abstract.
+- `assets/media/overview.mp4` is the v8 project video with music and native playback controls.
+- `collection_v2/` contains 13 compressed MuJoCo clips in four groups. Posters are in `assets/media/c2/`.
+- `assets/media/demo/` contains eight silent G1 clips. Each MP4 has a matching JPEG poster made from the processed footage.
 
-Only the files the page actually uses are tracked in git; original and older video renders stay on the local machine (see `.gitignore`).
-
-## Preview locally
-
-```bash
-python3 serve.py      # http://localhost:8000/index.html
-```
-
-or simply open `index.html` in a browser.
+Keep raw recordings and editing projects outside the web root. When replacing a demo, remove the audio stream, cover visible faces throughout the shot, and regenerate the poster from the final clip. Update the duration and caption in the corresponding figure.

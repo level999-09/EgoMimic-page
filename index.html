@@ -24,6 +24,7 @@
   <a class="nav-title" href="#top">EgoMimic</a>
   <div class="nav-links">
     <a class="pill out hide-xs" href="#abstract">Abstract</a>
+    <a class="pill out hide-xs" href="#overview">Video</a>
     <a class="pill out" href="#simulation">Simulation</a>
     <a class="pill solid" href="#demo">Demo</a>
   </div>
@@ -48,6 +49,10 @@
       <p class="hero-notes"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</p>
     </div>
 
+    <video class="showreel" autoplay muted loop playsinline disablepictureinpicture
+           src="assets/media/showreel.mp4" poster="assets/media/showreel.jpg"
+           aria-label="EgoMimic mirrors human motion from different viewpoints"></video>
+
     <!-- ABSTRACT: edit the paragraph below to update the abstract -->
     <div class="wrap-copy abstract-wrap" id="abstract">
       <div class="abstract rv d2">
@@ -58,41 +63,19 @@
   </div>
 </section>
 
-<!-- MUJOCO SIMULATION: showreel + four parts (Normal / Face to face / Multi-view / Comparison).
-     Normal, Face to face and Multi-view are sideways-scrolling rows; add or remove a <article class="rcard"> to change a row.
-     Comparison stacks two 16:9 clips under a three-column header aligned with the figures in their first frame. -->
-<section class="sec band clip" id="simulation" aria-labelledby="simHeading">
+<section class="sec band" id="overview" aria-labelledby="videoHeading">
   <div class="wrap">
-    <div class="sim-head">
-      <h2 class="hl-head rv" id="simHeading">MuJoCo Simulation</h2>
-      <p class="sim-sub rv d1">Humanoid motion tracking in MuJoCo simulation.</p>
-    </div>
+    <h2 class="hl-head rv" id="videoHeading">Project Video</h2>
+    <p class="head-lede rv">See how G1 uses its onboard camera to follow a person’s movements. The video walks through the tracking pipeline, compares EgoMimic with SONIC in simulation, and shows G1 in the lab.</p>
+    <video class="overview-video rv" controls playsinline preload="none"
+           src="assets/media/overview.mp4" poster="assets/media/overview.jpg"
+           aria-label="EgoMimic project overview"></video>
+  </div>
+</section>
 
-    <!-- Showreel -->
-    <figure class="showreel rv d1">
-      <!-- showreel.mp4 · 3840 × 2160 -->
-      <div class="player" data-player data-title="showreel" data-duration="27.33">
-        <video class="player-video" src="collection_v2/showreel.mp4" poster="assets/media/c2/showreel.jpg" preload="metadata" playsinline aria-label="EgoMimic showreel: highlights of a humanoid robot imitating human motion in MuJoCo simulation."></video>
-        <button class="player-hit" type="button" aria-label="Play video: showreel">
-          <span class="hit-btn" aria-hidden="true">
-            <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-            <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </button>
-        <div class="player-bar">
-          <button class="pbtn" type="button" aria-label="Play video">
-            <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-          </button>
-          <div class="ptrack">
-            <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-            <input class="pseek" type="range" min="0" max="27.33" step="0.1" value="0" aria-label="Seek video">
-          </div>
-          <span class="ptime" aria-hidden="true">0:00 / 0:27</span>
-        </div>
-      </div>
-    </figure>
-
+<section class="sec band" id="simulation" aria-labelledby="simHeading">
+  <div class="wrap">
+    <h2 class="hl-head rv" id="simHeading">MuJoCo Simulation</h2>
     <!-- Part 1: Normal (sideways-scrolling row) -->
     <div class="sim-part" id="normal" data-carousel>
       <div class="part-head">
@@ -108,26 +91,8 @@
       <div class="track rv d1" data-track role="region" aria-roledescription="carousel" aria-label="Normal clips">
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- normal/ballet.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="ballet" data-duration="9.13">
-              <video class="player-video" src="collection_v2/normal/ballet.mp4" poster="assets/media/c2/normal-ballet.jpg" preload="metadata" playsinline aria-label="MuJoCo simulation clip: ballet. A human reference and the humanoid robot are shown side by side."></video>
-              <button class="player-hit" type="button" aria-label="Play video: ballet">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="9.13" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:09</span>
-              </div>
+              <video class="player-video" src="collection_v2/normal/ballet.mp4" poster="assets/media/c2/normal-ballet.jpg" preload="none" controls muted playsinline aria-label="MuJoCo simulation clip: ballet. A human reference and the humanoid robot are shown side by side."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">ballet</span>
@@ -137,55 +102,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- normal/lafan_dance.mp4 · 3840 × 2160 -->
-            <div class="player" data-player data-title="lafan dance" data-duration="8.00">
-              <video class="player-video" src="collection_v2/normal/lafan_dance.mp4" poster="assets/media/c2/normal-lafan-dance.jpg" preload="metadata" playsinline aria-label="MuJoCo simulation clip: LAFAN dance. A human reference and the humanoid robot are shown side by side."></video>
-              <button class="player-hit" type="button" aria-label="Play video: lafan dance">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="8.00" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:08</span>
-              </div>
-            </div>
-            <figcaption class="cap">
-              <span class="cap-title">lafan dance</span>
-              <span class="cap-meta">0:08</span>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="rcard" aria-roledescription="slide">
-          <figure class="rcard-fig">
-            <!-- normal/run_to_walk.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="run to walk" data-duration="3.87">
-              <video class="player-video" src="collection_v2/normal/run_to_walk.mp4" poster="assets/media/c2/normal-run-to-walk.jpg" preload="metadata" playsinline aria-label="MuJoCo simulation clip: run to walk. A human reference and the humanoid robot are shown side by side."></video>
-              <button class="player-hit" type="button" aria-label="Play video: run to walk">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="3.87" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:04</span>
-              </div>
+              <video class="player-video" src="collection_v2/normal/run_to_walk.mp4" poster="assets/media/c2/normal-run-to-walk.jpg" preload="none" controls muted playsinline aria-label="MuJoCo simulation clip: run to walk. A human reference and the humanoid robot are shown side by side."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">run to walk</span>
@@ -195,26 +113,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- normal/walk_forward.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="walk forward" data-duration="4.67">
-              <video class="player-video" src="collection_v2/normal/walk_forward.mp4" poster="assets/media/c2/normal-walk-forward.jpg" preload="metadata" playsinline aria-label="MuJoCo simulation clip: walk forward. A human reference and the humanoid robot are shown side by side."></video>
-              <button class="player-hit" type="button" aria-label="Play video: walk forward">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="4.67" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:05</span>
-              </div>
+              <video class="player-video" src="collection_v2/normal/walk_forward.mp4" poster="assets/media/c2/normal-walk-forward.jpg" preload="none" controls muted playsinline aria-label="MuJoCo simulation clip: walk forward. A human reference and the humanoid robot are shown side by side."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">walk forward</span>
@@ -224,26 +124,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- normal/walk_turn.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="walk turn" data-duration="12.67">
-              <video class="player-video" src="collection_v2/normal/walk_turn.mp4" poster="assets/media/c2/normal-walk-turn.jpg" preload="metadata" playsinline aria-label="MuJoCo simulation clip: walk turn. A human reference and the humanoid robot are shown side by side."></video>
-              <button class="player-hit" type="button" aria-label="Play video: walk turn">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="12.67" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:13</span>
-              </div>
+              <video class="player-video" src="collection_v2/normal/walk_turn.mp4" poster="assets/media/c2/normal-walk-turn.jpg" preload="none" controls muted playsinline aria-label="MuJoCo simulation clip: walk turn. A human reference and the humanoid robot are shown side by side."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">walk turn</span>
@@ -269,26 +151,8 @@
       <div class="track rv d1" data-track role="region" aria-roledescription="carousel" aria-label="Face to face clips">
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- face_to_face/boxing.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="boxing" data-duration="7.37">
-              <video class="player-video" src="collection_v2/face_to_face/boxing.mp4" poster="assets/media/c2/face-to-face-boxing.jpg" preload="metadata" playsinline aria-label="Face-to-face interaction clip: boxing. A human and a humanoid robot face each other."></video>
-              <button class="player-hit" type="button" aria-label="Play video: boxing">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="7.37" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:07</span>
-              </div>
+              <video class="player-video" src="collection_v2/face_to_face/boxing.mp4" poster="assets/media/c2/face-to-face-boxing.jpg" preload="none" controls muted playsinline aria-label="Face-to-face interaction clip: boxing. A human and a humanoid robot face each other."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">boxing</span>
@@ -298,26 +162,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- face_to_face/clap.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="clap" data-duration="4.97">
-              <video class="player-video" src="collection_v2/face_to_face/clap.mp4" poster="assets/media/c2/face-to-face-clap.jpg" preload="metadata" playsinline aria-label="Face-to-face interaction clip: clap. A human and a humanoid robot face each other."></video>
-              <button class="player-hit" type="button" aria-label="Play video: clap">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="4.97" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:05</span>
-              </div>
+              <video class="player-video" src="collection_v2/face_to_face/clap.mp4" poster="assets/media/c2/face-to-face-clap.jpg" preload="none" controls muted playsinline aria-label="Face-to-face interaction clip: clap. A human and a humanoid robot face each other."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">clap</span>
@@ -327,55 +173,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- face_to_face/point.mp4 · 3840 × 2160 -->
-            <div class="player" data-player data-title="point" data-duration="3.30">
-              <video class="player-video" src="collection_v2/face_to_face/point.mp4" poster="assets/media/c2/face-to-face-point.jpg" preload="metadata" playsinline aria-label="Face-to-face interaction clip: point. A human and a humanoid robot face each other."></video>
-              <button class="player-hit" type="button" aria-label="Play video: point">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="3.30" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:03</span>
-              </div>
-            </div>
-            <figcaption class="cap">
-              <span class="cap-title">point</span>
-              <span class="cap-meta">0:03</span>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="rcard" aria-roledescription="slide">
-          <figure class="rcard-fig">
-            <!-- face_to_face/wave.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="wave" data-duration="8.40">
-              <video class="player-video" src="collection_v2/face_to_face/wave.mp4" poster="assets/media/c2/face-to-face-wave.jpg" preload="metadata" playsinline aria-label="Face-to-face interaction clip: wave. A human and a humanoid robot face each other."></video>
-              <button class="player-hit" type="button" aria-label="Play video: wave">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="8.40" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:08</span>
-              </div>
+              <video class="player-video" src="collection_v2/face_to_face/wave.mp4" poster="assets/media/c2/face-to-face-wave.jpg" preload="none" controls muted playsinline aria-label="Face-to-face interaction clip: wave. A human and a humanoid robot face each other."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">wave</span>
@@ -401,26 +200,8 @@
       <div class="track rv d1" data-track role="region" aria-roledescription="carousel" aria-label="Multi-view clips">
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- multi_view/deep_squat.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="deep squat" data-duration="4.40">
-              <video class="player-video" src="collection_v2/multi_view/deep_squat.mp4" poster="assets/media/c2/multi-view-deep-squat.jpg" preload="metadata" playsinline aria-label="Multi-view simulation clip: deep squat. A human in the center surrounded by five robots seen from different viewpoints."></video>
-              <button class="player-hit" type="button" aria-label="Play video: deep squat">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="4.40" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:04</span>
-              </div>
+              <video class="player-video" src="collection_v2/multi_view/deep_squat.mp4" poster="assets/media/c2/multi-view-deep-squat.jpg" preload="none" controls muted playsinline aria-label="Multi-view simulation clip: deep squat. A human in the center surrounded by five robots seen from different viewpoints."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">deep squat</span>
@@ -430,26 +211,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- multi_view/jumping_jacks.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="jumping jacks" data-duration="3.90">
-              <video class="player-video" src="collection_v2/multi_view/jumping_jacks.mp4" poster="assets/media/c2/multi-view-jumping-jacks.jpg" preload="metadata" playsinline aria-label="Multi-view simulation clip: jumping jacks. A human in the center surrounded by five robots seen from different viewpoints."></video>
-              <button class="player-hit" type="button" aria-label="Play video: jumping jacks">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="3.90" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:04</span>
-              </div>
+              <video class="player-video" src="collection_v2/multi_view/jumping_jacks.mp4" poster="assets/media/c2/multi-view-jumping-jacks.jpg" preload="none" controls muted playsinline aria-label="Multi-view simulation clip: jumping jacks. A human in the center surrounded by five robots seen from different viewpoints."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">jumping jacks</span>
@@ -459,55 +222,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- multi_view/twist_and_raise.mp4 · 3840 × 2160 -->
-            <div class="player" data-player data-title="twist and raise" data-duration="3.90">
-              <video class="player-video" src="collection_v2/multi_view/twist_and_raise.mp4" poster="assets/media/c2/multi-view-twist-and-raise.jpg" preload="metadata" playsinline aria-label="Multi-view simulation clip: twist and raise. A human in the center surrounded by five robots seen from different viewpoints."></video>
-              <button class="player-hit" type="button" aria-label="Play video: twist and raise">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="3.90" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:04</span>
-              </div>
-            </div>
-            <figcaption class="cap">
-              <span class="cap-title">twist and raise</span>
-              <span class="cap-meta">0:04</span>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="rcard" aria-roledescription="slide">
-          <figure class="rcard-fig">
-            <!-- multi_view/walk_forward.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="walk forward" data-duration="4.67">
-              <video class="player-video" src="collection_v2/multi_view/walk_forward.mp4" poster="assets/media/c2/multi-view-walk-forward.jpg" preload="metadata" playsinline aria-label="Multi-view simulation clip: walk forward. A human in the center surrounded by five robots seen from different viewpoints."></video>
-              <button class="player-hit" type="button" aria-label="Play video: walk forward">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="4.67" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:05</span>
-              </div>
+              <video class="player-video" src="collection_v2/multi_view/walk_forward.mp4" poster="assets/media/c2/multi-view-walk-forward.jpg" preload="none" controls muted playsinline aria-label="Multi-view simulation clip: walk forward. A human in the center surrounded by five robots seen from different viewpoints."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">walk forward</span>
@@ -517,26 +233,8 @@
         </article>
         <article class="rcard" aria-roledescription="slide">
           <figure class="rcard-fig">
-            <!-- multi_view/wave.mp4 · 3840 × 2160 -->
             <div class="player" data-player data-title="wave" data-duration="8.40">
-              <video class="player-video" src="collection_v2/multi_view/wave.mp4" poster="assets/media/c2/multi-view-wave.jpg" preload="metadata" playsinline aria-label="Multi-view simulation clip: wave. A human in the center surrounded by five robots seen from different viewpoints."></video>
-              <button class="player-hit" type="button" aria-label="Play video: wave">
-                <span class="hit-btn" aria-hidden="true">
-                  <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-              </button>
-              <div class="player-bar">
-                <button class="pbtn" type="button" aria-label="Play video">
-                  <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                  <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-                </button>
-                <div class="ptrack">
-                  <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                  <input class="pseek" type="range" min="0" max="8.40" step="0.1" value="0" aria-label="Seek video">
-                </div>
-                <span class="ptime" aria-hidden="true">0:00 / 0:08</span>
-              </div>
+              <video class="player-video" src="collection_v2/multi_view/wave.mp4" poster="assets/media/c2/multi-view-wave.jpg" preload="none" controls muted playsinline aria-label="Multi-view simulation clip: wave. A human in the center surrounded by five robots seen from different viewpoints."></video>
             </div>
             <figcaption class="cap">
               <span class="cap-title">wave</span>
@@ -559,26 +257,8 @@
       </div>
       <div class="cmp-list">
         <figure class="cmp-item rv">
-          <!-- comparison/walk_forward.mp4 · 3840 × 2160 · poster is the first frame -->
           <div class="player" data-player data-title="walk forward" data-duration="4.67">
-            <video class="player-video" src="collection_v2/comparison/walk_forward.mp4" poster="assets/media/c2/comparison-walk-forward.jpg" preload="metadata" playsinline aria-label="Comparison for walk forward: human reference (GT), SONIC, and our policy, shown side by side."></video>
-            <button class="player-hit" type="button" aria-label="Play video: walk forward">
-              <span class="hit-btn" aria-hidden="true">
-                <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </button>
-            <div class="player-bar">
-              <button class="pbtn" type="button" aria-label="Play video">
-                <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-              </button>
-              <div class="ptrack">
-                <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                <input class="pseek" type="range" min="0" max="4.67" step="0.1" value="0" aria-label="Seek video">
-              </div>
-              <span class="ptime" aria-hidden="true">0:00 / 0:05</span>
-            </div>
+            <video class="player-video" src="collection_v2/comparison/walk_forward.mp4" poster="assets/media/c2/comparison-walk-forward.jpg" preload="none" controls muted playsinline aria-label="Comparison for walk forward: human reference (GT), SONIC, and our policy, shown side by side."></video>
           </div>
           <figcaption class="cap">
             <span class="cap-title">walk forward</span>
@@ -586,26 +266,8 @@
           </figcaption>
         </figure>
         <figure class="cmp-item rv d1">
-          <!-- comparison/jumping_jacks.mp4 · 3840 × 2160 · poster is the first frame -->
           <div class="player" data-player data-title="jumping jacks" data-duration="3.90">
-            <video class="player-video" src="collection_v2/comparison/jumping_jacks.mp4" poster="assets/media/c2/comparison-jumping-jacks.jpg" preload="metadata" playsinline aria-label="Comparison for jumping jacks: human reference (GT), SONIC, and our policy, shown side by side."></video>
-            <button class="player-hit" type="button" aria-label="Play video: jumping jacks">
-              <span class="hit-btn" aria-hidden="true">
-                <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-            </button>
-            <div class="player-bar">
-              <button class="pbtn" type="button" aria-label="Play video">
-                <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-                <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-              </button>
-              <div class="ptrack">
-                <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-                <input class="pseek" type="range" min="0" max="3.90" step="0.1" value="0" aria-label="Seek video">
-              </div>
-              <span class="ptime" aria-hidden="true">0:00 / 0:04</span>
-            </div>
+            <video class="player-video" src="collection_v2/comparison/jumping_jacks.mp4" poster="assets/media/c2/comparison-jumping-jacks.jpg" preload="none" controls muted playsinline aria-label="Comparison for jumping jacks: human reference (GT), SONIC, and our policy, shown side by side."></video>
           </div>
           <figcaption class="cap">
             <span class="cap-title">jumping jacks</span>
@@ -617,137 +279,113 @@
   </div>
 </section>
 
-<!-- DEMO: four clips in a 2 x 2 grid (no carousel), using the *-blurred2.mp4 versions from demo/. Swap src / poster / titles to update a card. -->
 <section class="sec" id="demo" aria-labelledby="demoHeading">
   <div class="wrap">
-    <div class="headrow">
-      <h2 class="hl-head rv" id="demoHeading">Demo</h2>
-    </div>
-
+    <h2 class="hl-head rv" id="demoHeading">Real-World Demos</h2>
     <div class="demo-grid">
-      <!-- Demo 01 · demo/demo-blurred2.mp4 · 1080 × 720 landscape -->
-      <figure class="dcard rv d1">
-        <div class="player player--contain" data-player data-title="Supported walking" data-duration="175.4">
-          <img class="player-bg" src="assets/media/gantry-walking-poster.jpg" alt="" aria-hidden="true">
-          <video class="player-video" src="demo/demo-blurred2.mp4" poster="assets/media/gantry-walking-poster.jpg" preload="metadata" playsinline muted aria-label="A real humanoid robot walking with gantry support in a lab."></video>
-          <button class="player-hit" type="button" aria-label="Play video: Supported walking">
-            <span class="hit-btn" aria-hidden="true">
-              <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
-          <div class="player-bar">
-            <button class="pbtn" type="button" aria-label="Play video">
-              <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-            </button>
-            <div class="ptrack">
-              <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-              <input class="pseek" type="range" min="0" max="175.4" step="0.1" value="0" aria-label="Seek video">
-            </div>
-            <span class="ptime" aria-hidden="true">0:00 / 2:55</span>
-          </div>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Walking" data-duration="9">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Walking"
+                 src="assets/media/demo/walking.mp4" poster="assets/media/demo/walking.jpg"></video>
         </div>
         <figcaption class="cap">
-          <span class="cap-title">Supported walking</span>
-          <span class="cap-sub">Demo 01</span>
-          <span class="cap-meta">2:55</span>
+          <span class="cap-title">Walking</span>
+          <span class="cap-meta">0:09</span>
         </figcaption>
       </figure>
-
-      <!-- Demo 02 · demo/demo2-blurred2.mp4 · 544 × 960 portrait -->
-      <figure class="dcard rv d2">
-        <div class="player player--contain" data-player data-title="Standing &amp; stepping" data-duration="120.67">
-          <img class="player-bg" src="assets/media/standing-stepping-poster.jpg" alt="" aria-hidden="true">
-          <video class="player-video" src="demo/demo2-blurred2.mp4" poster="assets/media/standing-stepping-poster.jpg" preload="metadata" playsinline muted aria-label="A real humanoid robot standing and stepping in a lab."></video>
-          <button class="player-hit" type="button" aria-label="Play video: Standing &amp; stepping">
-            <span class="hit-btn" aria-hidden="true">
-              <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
-          <div class="player-bar">
-            <button class="pbtn" type="button" aria-label="Play video">
-              <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-            </button>
-            <div class="ptrack">
-              <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-              <input class="pseek" type="range" min="0" max="120.67" step="0.1" value="0" aria-label="Seek video">
-            </div>
-            <span class="ptime" aria-hidden="true">0:00 / 2:01</span>
-          </div>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Bowing" data-duration="10">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Bowing"
+                 src="assets/media/demo/bowing.mp4" poster="assets/media/demo/bowing.jpg"></video>
         </div>
         <figcaption class="cap">
-          <span class="cap-title">Standing &amp; stepping</span>
-          <span class="cap-sub">Demo 02</span>
-          <span class="cap-meta">2:01</span>
+          <span class="cap-title">Bowing</span>
+          <span class="cap-meta">0:10</span>
         </figcaption>
       </figure>
-
-      <!-- Demo 03 · demo/squat-blurred2.mp4 · 544 × 960 portrait -->
-      <figure class="dcard rv d1">
-        <div class="player player--contain" data-player data-title="Squat" data-duration="17">
-          <img class="player-bg" src="assets/media/squat-poster.jpg" alt="" aria-hidden="true">
-          <video class="player-video" src="demo/squat-blurred2.mp4" poster="assets/media/squat-poster.jpg" preload="metadata" playsinline muted aria-label="A real humanoid robot performing a squat."></video>
-          <button class="player-hit" type="button" aria-label="Play video: Squat">
-            <span class="hit-btn" aria-hidden="true">
-              <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
-          <div class="player-bar">
-            <button class="pbtn" type="button" aria-label="Play video">
-              <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-            </button>
-            <div class="ptrack">
-              <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-              <input class="pseek" type="range" min="0" max="17" step="0.1" value="0" aria-label="Seek video">
-            </div>
-            <span class="ptime" aria-hidden="true">0:00 / 0:17</span>
-          </div>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Torso rotation" data-duration="9">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Torso rotation"
+                 src="assets/media/demo/torso-rotation.mp4" poster="assets/media/demo/torso-rotation.jpg"></video>
         </div>
         <figcaption class="cap">
-          <span class="cap-title">Squat</span>
-          <span class="cap-sub">Demo 03</span>
-          <span class="cap-meta">0:17</span>
+          <span class="cap-title">Torso rotation</span>
+          <span class="cap-meta">0:09</span>
         </figcaption>
       </figure>
-
-      <!-- Demo 04 · demo/single_stand-blurred2.mp4 · 544 × 960 portrait -->
-      <figure class="dcard rv d2">
-        <div class="player player--contain" data-player data-title="Single-leg stand" data-duration="11">
-          <img class="player-bg" src="assets/media/single-leg-stand-poster.jpg" alt="" aria-hidden="true">
-          <video class="player-video" src="demo/single_stand-blurred2.mp4" poster="assets/media/single-leg-stand-poster.jpg" preload="metadata" playsinline muted aria-label="A real humanoid robot balancing on one leg."></video>
-          <button class="player-hit" type="button" aria-label="Play video: Single-leg stand">
-            <span class="hit-btn" aria-hidden="true">
-              <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
-          <div class="player-bar">
-            <button class="pbtn" type="button" aria-label="Play video">
-              <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
-            </button>
-            <div class="ptrack">
-              <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
-              <input class="pseek" type="range" min="0" max="11" step="0.1" value="0" aria-label="Seek video">
-            </div>
-            <span class="ptime" aria-hidden="true">0:00 / 0:11</span>
-          </div>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Arm raises" data-duration="9">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Arm raises"
+                 src="assets/media/demo/arm-raises.mp4" poster="assets/media/demo/arm-raises.jpg"></video>
         </div>
         <figcaption class="cap">
-          <span class="cap-title">Single-leg stand</span>
-          <span class="cap-sub">Demo 04</span>
-          <span class="cap-meta">0:11</span>
+          <span class="cap-title">Arm raises</span>
+          <span class="cap-meta">0:09</span>
         </figcaption>
       </figure>
-
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Jumping jack" data-duration="4.5">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Jumping jack"
+                 src="assets/media/demo/jumping-jack.mp4" poster="assets/media/demo/jumping-jack.jpg"></video>
+        </div>
+        <figcaption class="cap">
+          <span class="cap-title">Jumping jack</span>
+          <span class="cap-meta">0:05</span>
+        </figcaption>
+      </figure>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Jump" data-duration="4">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Jump"
+                 src="assets/media/demo/jump.mp4" poster="assets/media/demo/jump.jpg"></video>
+        </div>
+        <figcaption class="cap">
+          <span class="cap-title">Jump</span>
+          <span class="cap-meta">0:04</span>
+        </figcaption>
+      </figure>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Deep squat" data-duration="7">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Deep squat"
+                 src="assets/media/demo/squat.mp4" poster="assets/media/demo/squat.jpg"></video>
+        </div>
+        <figcaption class="cap">
+          <span class="cap-title">Deep squat</span>
+          <span class="cap-meta">0:07</span>
+        </figcaption>
+      </figure>
+      <figure class="dcard rv">
+        <div class="player" data-player data-title="Kneeling on one knee" data-duration="7">
+          <video class="player-video" controls muted playsinline preload="none" aria-label="G1 · Kneeling on one knee"
+                 src="assets/media/demo/kneeling.mp4" poster="assets/media/demo/kneeling.jpg"></video>
+        </div>
+        <figcaption class="cap">
+          <span class="cap-title">Kneeling on one knee</span>
+          <span class="cap-meta">0:07</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
+
+<template id="player-controls">
+  <button class="player-hit" type="button" aria-label="Play video">
+    <span class="hit-btn" aria-hidden="true">
+      <svg class="ic-play" viewBox="0 0 18 18"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
+      <svg class="ic-replay" viewBox="0 0 18 18"><path d="M14.6 9.4A5.7 5.7 0 1 1 12.8 4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.1 1.9v3.6H9.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </button>
+  <div class="player-bar">
+    <button class="pbtn" type="button" aria-label="Play video">
+      <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z" fill="currentColor"/></svg>
+      <svg class="ic-pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></svg>
+    </button>
+    <div class="ptrack">
+      <span class="ptrack-base" aria-hidden="true"><i class="pfill"></i></span>
+      <input class="pseek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek video">
+    </div>
+    <span class="ptime" aria-hidden="true">0:00 / 0:00</span>
+  </div>
+</template>
 
 </main>
 
